@@ -94,7 +94,7 @@ for (const p of PAGES) {
   const netlifyForm = isCfg
     ? `<form name="bat" method="POST" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field" hidden>${['bot-field', ...BAT_FIELDS]
         .map((f) => (f === 'message' || f === 'configuration' || f === 'config_json' ? `<textarea name="${f}"></textarea>` : `<input name="${f}"${/^(photo|schema)/.test(f) ? ' type="file"' : ''}>`))
-        .join('')}</form>\n`
+        .join('')}</form>\n<form name="lead" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="email"><input name="etape"><input name="projet"></form>\n`
     : '';
 
   const html = `<!doctype html>

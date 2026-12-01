@@ -344,7 +344,7 @@ a{color:var(--ink)}a:hover{color:var(--signal)}
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600"><span>Prénom <span style="color: var(--signal)">*</span></span><input type="text" name="prenom" autocomplete="given-name" required onChange="{{f_prenom}}" style="font: inherit; font-size: 15px; line-height: 20px; padding: 10px 12px; border: 1px solid var(--line); border-bottom: 2px solid var(--ink); border-radius: 0; background: var(--surface-raised); color: var(--ink); min-width: 0; width: 100%; box-sizing: border-box"></label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600"><span>Nom <span style="color: var(--signal)">*</span></span><input type="text" name="nom" autocomplete="family-name" required onChange="{{f_nom}}" style="font: inherit; font-size: 15px; line-height: 20px; padding: 10px 12px; border: 1px solid var(--line); border-bottom: 2px solid var(--ink); border-radius: 0; background: var(--surface-raised); color: var(--ink); min-width: 0; width: 100%; box-sizing: border-box"></label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600"><span>Société <span style="color: var(--signal)">*</span></span><input type="text" name="societe" autocomplete="organization" required onChange="{{f_societe}}" style="font: inherit; font-size: 15px; line-height: 20px; padding: 10px 12px; border: 1px solid var(--line); border-bottom: 2px solid var(--ink); border-radius: 0; background: var(--surface-raised); color: var(--ink); min-width: 0; width: 100%; box-sizing: border-box"></label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600"><span>E-mail <span style="color: var(--signal)">*</span></span><input type="email" name="email" autocomplete="email" required onChange="{{f_email}}" style="font: inherit; font-size: 15px; line-height: 20px; padding: 10px 12px; border: 1px solid var(--line); border-bottom: 2px solid var(--ink); border-radius: 0; background: var(--surface-raised); color: var(--ink); min-width: 0; width: 100%; box-sizing: border-box"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600"><span>E-mail <span style="color: var(--signal)">*</span></span><input type="email" name="email" autocomplete="email" required defaultValue="{{leadEmail}}" onChange="{{f_email}}" style="font: inherit; font-size: 15px; line-height: 20px; padding: 10px 12px; border: 1px solid var(--line); border-bottom: 2px solid var(--ink); border-radius: 0; background: var(--surface-raised); color: var(--ink); min-width: 0; width: 100%; box-sizing: border-box"></label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600"><span>Téléphone <span style="color: var(--signal)">*</span></span><input type="tel" name="telephone" autocomplete="tel" required onChange="{{f_telephone}}" style="font: inherit; font-size: 15px; line-height: 20px; padding: 10px 12px; border: 1px solid var(--line); border-bottom: 2px solid var(--ink); border-radius: 0; background: var(--surface-raised); color: var(--ink); min-width: 0; width: 100%; box-sizing: border-box"></label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; grid-column: 1 / -1"><span>Photos du chantier <span style="font-weight: 400; color: var(--ink-muted)">(3 au plus, facultatif)</span></span><input type="file" name="photos" accept="image/*" multiple onChange="{{f_photos}}" style="font: inherit; font-size: 13px; padding: 10px 12px; border: 1px dashed var(--ink-muted); background: var(--surface-raised); color: var(--ink); min-width: 0; width: 100%; box-sizing: border-box"><span style="font-weight: 400; font-size: 12px; color: var(--ink-muted)">{{photoNote}}</span></label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; grid-column: 1 / -1">Message<textarea name="message" rows="3" onChange="{{f_message}}" style="font: inherit; font-size: 15px; line-height: 20px; padding: 10px 12px; border: 1px solid var(--line); border-bottom: 2px solid var(--ink); border-radius: 0; background: var(--surface-raised); color: var(--ink); min-width: 0; width: 100%; box-sizing: border-box; resize: vertical"></textarea></label>
@@ -387,6 +387,22 @@ a{color:var(--ink)}a:hover{color:var(--signal)}
 </div>
 </section>
 
+<sc-if value="{{gateOpen}}" hint-placeholder-val="{{false}}">
+<div role="dialog" aria-modal="true" aria-labelledby="gate-t" style="position: fixed; inset: 0; z-index: 60; background: rgba(20,23,26,0.55); display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box">
+<form onSubmit="{{submitLead}}" noValidate style="background: var(--surface-raised); color: var(--ink); width: 100%; max-width: 460px; display: flex; flex-direction: column; gap: 14px; padding: 24px; box-sizing: border-box; border-top: 4px solid var(--signal)">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+<h2 id="gate-t" style="margin: 0; font-size: 22px; line-height: 28px; letter-spacing: -0.01em">Renseignez votre adresse e-mail pour continuer</h2>
+<button type="button" onClick="{{closeGate}}" aria-label="Fermer" style="flex: none; width: 40px; height: 40px; border: 1px solid var(--line-strong); background: transparent; color: var(--ink); cursor: pointer; font-size: 20px; line-height: 1">×</button>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 22px; color: var(--ink-muted)">Elle nous permet de vous recontacter au sujet de votre projet si besoin. Pas de newsletter, pas de revente.</p>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">E-mail professionnel<input type="email" name="lead-email" autocomplete="email" autoFocus required defaultValue="{{leadEmail}}" onChange="{{onLead}}" placeholder="vous@entreprise.fr" style="font: inherit; font-size: 16px; line-height: 22px; padding: 12px; border: 1px solid var(--line); border-bottom: 2px solid var(--ink); border-radius: 0; background: var(--surface); color: var(--ink); width: 100%; box-sizing: border-box"></label>
+<sc-if value="{{gateErr}}" hint-placeholder-val="{{false}}">
+<div role="alert" style="border-left: 3px solid var(--signal); background: var(--surface); padding: 8px 12px; font-size: 13px; font-weight: 600">{{gateErr}}</div>
+</sc-if>
+<button type="submit" class="abtn" style="align-self: stretch; background: var(--signal); color: #fff; border-color: var(--signal); cursor: pointer">Continuer →</button>
+</form>
+</div>
+</sc-if>
 <sc-if value="{{guideOpen}}" hint-placeholder-val="{{false}}">
 <div role="dialog" aria-modal="true" aria-label="Guide de prise de cotes" style="position: fixed; inset: 0; z-index: 50; background: rgba(20,23,26,0.55); display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box">
 <div style="background: var(--surface-raised); width: 100%; max-width: 920px; max-height: 100%; overflow: auto; display: flex; flex-direction: column">
@@ -739,7 +755,7 @@ class Component extends DCLogic {
       out.push('', 'Total : ' + eur(ht) + ' HT · ' + eur(ht * 1.2) + ' TTC' + (hasQuote ? ' (hors usinages à chiffrer)' : ''));
       return out.join('\n'); };
     var sendBat = function () {
-      var f = Object.assign({}, st.f || {}, self2._f || {}), req = [['prenom', 'le prénom'], ['nom', 'le nom'], ['societe', 'la société'], ['email', 'l’e-mail'], ['telephone', 'le téléphone']];
+      var f = Object.assign({}, st.f || {}, self2._f || {}); if (!String(f.email || '').trim() && leadEmail) f.email = leadEmail; var req = [['prenom', 'le prénom'], ['nom', 'le nom'], ['societe', 'la société'], ['email', 'l’e-mail'], ['telephone', 'le téléphone']];
       var miss = req.filter(function (r) { return !String(f[r[0]] || '').trim(); }).map(function (r) { return r[1]; });
       if (errors.length) { set({ f: f, formErr: 'Corrigez d’abord la configuration : ' + errors[0] }); return; }
       if (miss.length) { set({ f: f, formErr: 'Merci de renseigner ' + miss.join(', ') + '.' }); return; }
@@ -793,9 +809,28 @@ class Component extends DCLogic {
       }).then(function (r) { set(r.ok ? { sent: 'ok' } : { sent: 'err', formErr: 'L’envoi n’a pas abouti (photos trop lourdes ?). Réessayez avec moins de photos ou écrivez-nous.' }); })
         .catch(function () { set({ sent: 'err', formErr: 'L’envoi n’a pas abouti. Vérifiez votre connexion et réessayez.' }); });
     };
+    /* ---------- adresse e-mail demandée avant l'étape 2 ---------- */
+    var leadEmail = st.leadEmail != null ? st.leadEmail : (function () { try { return localStorage.getItem('baam-email') || ''; } catch (e) { return ''; } })();
+    var EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+    var goTo = function (o) { if ((o.step || 0) > 0 && !leadEmail) { set({ gate: o, gateErr: '' }); return; } set(Object.assign({}, o, { gate: null })); };
+    var submitLead = function (e) {
+      if (e && e.preventDefault) e.preventDefault();
+      var v = String(self2._lead != null ? self2._lead : '').trim();
+      if (!EMAIL_RE.test(v)) { set({ gateErr: v ? 'Cette adresse e-mail ne semble pas valide.' : 'Indiquez votre adresse e-mail pour continuer.' }); return; }
+      try { localStorage.setItem('baam-email', v); } catch (err) {}
+      if (window.BAAM_LIVE) {
+        var data = { 'form-name': 'lead', 'bot-field': '', email: v, etape: STEPS[(st.gate && st.gate.step) || 1] || '', projet: wall + ' × ' + Ht + ' × ' + P + ' mm · ' + n + ' caisson' + (n > 1 ? 's' : '') + ' · ' + dsel[0] + ' ' + dsel[1] + ' · ' + eur(ht) + ' HT' };
+        try { fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: Object.keys(data).map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(data[k]); }).join('&') }).catch(function () {}); } catch (err) {}
+      }
+      var o = Object.assign({}, st.gate || { step: 1 }, { leadEmail: v, gate: null, gateErr: '' });
+      set(o);
+    };
     return {
+      gateOpen: !!st.gate, gateErr: st.gateErr || '', leadEmail: leadEmail, submitLead: submitLead,
+      onLead: function (e) { self2._lead = e && e.target ? e.target.value : e; },
+      closeGate: function () { set({ gate: null, gateErr: '' }); },
       logo: logo, hasLogo: !!logo, noLogo: !logo, logoHeight: this.props.logoHeight || 32,
-      steps: STEPS.map(function (l, k) { return { n: '0' + (k + 1), label: l, cur: k === step ? 'step' : 'false', bar: k === step ? 'var(--signal)' : 'transparent', fg: k === step ? 'var(--ink)' : 'var(--ink-muted)', go: function () { set({ step: k }); } }; }),
+      steps: STEPS.map(function (l, k) { return { n: '0' + (k + 1), label: l, cur: k === step ? 'step' : 'false', bar: k === step ? 'var(--signal)' : 'transparent', fg: k === step ? 'var(--ink)' : 'var(--ink-muted)', go: function () { goTo({ step: k }); } }; }),
       notRecap: step !== 3, isStep0: step === 0, isStep1: step === 1, isStep2: step === 2, isStep4: step === 3,
       wall: wall, ceiling: ceiling, depth: depth, isFull: full, fullMark: full ? '✓' : '', fullOn: full ? 'true' : 'false', toggleFull: function () { set({ full: !full }); },
       fullNote: full ? 'Le meuble fait ' + mm(H) + ' de haut, en caisson + sur-caisson pour pouvoir le redresser dans la pièce.' : 'Le meuble fait la hauteur du projet, en un seul caisson (2500 mm maximum).',
@@ -862,13 +897,13 @@ class Component extends DCLogic {
         return { s: t.s, l: ((t.x - vx) / vw * 100).toFixed(3), t: ((t.y - vy) / vh * 100).toFixed(3), tf: 'translate(' + (t.a === 'start' ? '0' : t.a === 'end' ? '-100%' : '-50%') + ', -80%)', fs: big ? 14 : 12, fsv: big ? 'max(8px, min(14px, 1.75cqw))' : 'max(7px, min(12px, 1.5cqw))', fw: fw ? fw[1] : 400, col: m ? m[1].trim() : 'var(--ink)' }; }); })(),
       ar: (wall + 2320) + ' / ' + (ceiling + 580), maxW: Math.round(640 * (wall + 2320) / (ceiling + 580)),
       hits: errors.length ? [] : (function () { var x0 = 0, out = []; widths.forEach(function (w, i) {
-        if (split) { out.push({ x: x0, y: Y(Ht + 24), w: w, h: Hs + 24, label: 'C' + (i + 1) + ' · aménager le sur-caisson', pick: function () { set({ sel: i, part: 'haut', step: 2 }); } }); out.push({ x: x0, y: Y(Hc), w: w, h: Hc + 220, label: 'C' + (i + 1) + ' · aménager le caisson', pick: function () { set({ sel: i, part: 'bas', step: 2 }); } }); }
-        else out.push({ x: x0, y: Y(Ht + 24), w: w, h: Ht + 24 + 220, label: 'C' + (i + 1) + ' · aménager ce caisson', pick: function () { set({ sel: i, part: 'bas', step: 2 }); } });
+        if (split) { out.push({ x: x0, y: Y(Ht + 24), w: w, h: Hs + 24, label: 'C' + (i + 1) + ' · aménager le sur-caisson', pick: function () { goTo({ sel: i, part: 'haut', step: 2 }); } }); out.push({ x: x0, y: Y(Hc), w: w, h: Hc + 220, label: 'C' + (i + 1) + ' · aménager le caisson', pick: function () { goTo({ sel: i, part: 'bas', step: 2 }); } }); }
+        else out.push({ x: x0, y: Y(Ht + 24), w: w, h: Ht + 24 + 220, label: 'C' + (i + 1) + ' · aménager ce caisson', pick: function () { goTo({ sel: i, part: 'bas', step: 2 }); } });
         x0 += w; }); return out; })(),
       totalHt: errors.length ? '—' : eur(ht) + (hasQuote ? ' +' : ''), totalTtc: errors.length ? '—' : eur(ht * 1.2),
       canBack: step > 0, back: function () { set({ step: Math.max(0, step - 1) }); },
-      nextLabel: step < 3 ? STEPS[step + 1] + ' →' : 'Demander mon BAT',
-      next: function () { if (step < 3) set({ step: step + 1 }); else sendBat(); },
+      nextLabel: 'Continuer →',
+      next: function () { if (step < 3) goTo({ step: step + 1 }); else sendBat(); },
       formOpen: st.sent !== 'ok' && st.sent !== 'preview', formDone: st.sent === 'ok' || st.sent === 'preview', formErr: st.formErr || '',
       doneText: st.sent === 'preview' ? 'Aperçu : sur le site en ligne, la demande vous parvient par e-mail.' : 'Merci ' + ((st.f || {}).prenom || '') + ', nous revenons vers vous sous 24 h ouvrées avec votre BAT.',
       sendLabel: st.sent === 'sending' ? 'Envoi…' : 'Envoyer ma demande de BAT',
