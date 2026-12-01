@@ -104,6 +104,19 @@ for (const p of PAGES) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(p.title)}</title>
 <meta name="description" content="${esc(p.desc)}">
+<link rel="canonical" href="https://baam-menuiserie.fr/${p.route ? p.route + '/' : ''}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BAAM">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="${esc(p.title)}">
+<meta property="og:description" content="${esc(p.desc)}">
+<meta property="og:url" content="https://baam-menuiserie.fr/${p.route ? p.route + '/' : ''}">
+<meta property="og:image" content="https://baam-menuiserie.fr/assets/og-baam.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BAAM, caissons sur mesure pour les pros : la référence, à vos cotes.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://baam-menuiserie.fr/assets/og-baam.jpg">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
